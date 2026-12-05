@@ -843,10 +843,14 @@ function refresh(){
  }
 }
 function frame(now){
- const dt=Math.min(.07,(now-(lastFrame||now))/1000)*Number($('speed').value);
- lastFrame=now;advance(dt);
+ const dt=Math.min(.25,(now-(lastFrame||now))/1000)*Number($('speed').value);
+ lastFrame=now;
+ const increments=Math.max(1,Math.ceil(dt/.075));
+ for(let i=0;i<increments&&operational();i++)advance(dt/increments);
  if(now-painted>=40){painted=now;drawLine();refresh();}
  requestAnimationFrame(frame);
 }
+document.addEventListener('visibilitychange',()=>{lastFrame=0;});
 resize();refresh();requestAnimationFrame(frame);
+
 </script></body></html>
