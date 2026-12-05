@@ -2,15 +2,22 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>柔性生产线 · 五站联动实训</title>
 <style>
 :root{color-scheme:dark;--bg:#101722;--card:#192638;--ink:#edf5fc;--muted:#b2c5d8;--line:#394e65;--cyan:#6ee5ec;--green:#83ebbc;--orange:#ffc389}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 25% 0,#243c54,var(--bg) 68%);color:var(--ink);font:15px/1.53 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1440px;margin:auto;padding:24px clamp(12px,3vw,40px)}header,h2,p{margin:0}header{margin-bottom:16px}.eyebrow{font-weight:700;color:var(--cyan)}h1{margin:5px 0;font-size:clamp(29px,4vw,46px);line-height:1.18}h2{font-size:17px}small,.muted{color:var(--muted)}button,select,a{font:inherit;color:inherit}button,select{background:#26384d;border:1px solid var(--line);border-radius:8px;padding:7px 10px}button,select{cursor:pointer}button:hover:not(:disabled){border-color:var(--cyan)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}#start{background:var(--green);color:#103628;font-weight:750}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);gap:14px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}.head,.toolbar{padding:10px 12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.head{justify-content:space-between;border-bottom:1px solid var(--line)}.views{display:flex;flex-wrap:wrap;gap:5px}.stage{position:relative;height:clamp(310px,39vw,515px);background:#162332}.stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}.tag,.hint3d,.phase,.error{position:absolute;pointer-events:none;background:#122032f0;border:1px solid #58748b;border-radius:7px;padding:4px 8px}.tag{top:0;left:0;transform:translate(-50%,-100%);font-size:12px;white-space:nowrap}.phase{top:10px;left:10px;color:var(--green);z-index:1}.phase.bad,.warn{color:var(--orange)}.hint3d{bottom:9px;left:10px;color:var(--muted);font-size:12px}.error{top:55px;left:10px;color:var(--orange)}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px;border-top:1px solid var(--line)}.station{background:#132132;padding:7px;border:1px solid var(--line);border-radius:7px;min-width:0}.station b,.station span{display:block}.station b{font-size:13px}.station span{font-size:12px;color:var(--muted)}.station.run{border-color:#4dbed1}.station.run span{color:var(--cyan)}.station.block{border-color:#e5a06d}.station.block span{color:var(--orange)}.toolbar{border-top:1px solid var(--line)}.body{padding:11px 13px}.side{display:grid;gap:13px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}.metric{background:#122031;border:1px solid var(--line);border-radius:8px;padding:6px 8px}.metric b{display:block;color:var(--cyan);font-size:18px}.bin{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}.bin button{font-size:13px;padding:4px}.bin .full{color:#081b17;background:#88d9af}.bin .target{outline:2px solid var(--cyan);outline-offset:-2px}.events{padding-left:19px;margin:8px 0 0;max-height:160px;overflow:auto}.events li{font-size:13px;margin:3px 0}.ops{display:grid;gap:6px}.ops label{display:flex;align-items:center;gap:7px}.ops input{accent-color:var(--cyan)}#hint{min-height:40px;padding:0 12px 8px;color:var(--muted)}#signals{font-size:13px;color:var(--muted);margin-top:7px}details{margin-top:8px;border-top:1px solid var(--line);padding-top:7px}summary{font-weight:700;cursor:pointer}.questions{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}footer{font-size:13px;color:var(--muted);margin-top:13px}footer a{color:var(--cyan)}[hidden]{display:none!important}@media(max-width:910px){.layout{grid-template-columns:1fr}}@media(max-width:480px){.stage{height:310px}.tag{display:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.head button,.toolbar button,.toolbar select{font-size:13px;padding:5px 7px}.phase{font-size:13px}}
+.station{text-align:left;cursor:pointer}.station small{font-size:11px;color:var(--cyan)}.station[aria-pressed=true]{outline:2px solid var(--cyan);outline-offset:-2px}
+#ioPanel{background:#142332;padding:9px 12px;border-top:1px solid var(--line);font-size:13px}#ioPanel dl{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin:4px 0}#ioPanel dd{margin:0;color:var(--cyan)}#unitLink{color:var(--cyan)}
+#load{border-color:#78a2b4}.trace{display:grid;gap:4px;margin:11px 0}.trace label{display:flex;gap:7px;align-items:center}.trace p{color:var(--cyan);font-size:13px}.ops label{flex-wrap:wrap}.ops select{max-width:100%}
 </style></head><body><main>
-<header><div class="eyebrow">智能机电设备安装与调试 / 第三章综合实训</div><h1>五站柔性生产线</h1><p class="muted">追踪一批物料从空瓶到包装盒入库，观察检测分流、四瓶组箱与站间联锁。</p></header>
+<header><div class="eyebrow">智能机电设备安装与调试 / 第三章综合实训</div><h1>五站柔性生产线</h1><p class="muted">追踪同一批工件，查看工位信号如何控制传送、剔除、组箱和入库。</p></header>
 <div class="layout"><section class="card"><div class="head"><h2>3D 联动实训台</h2><div class="views"><button id="iso" aria-pressed="true">全线斜视</button><button id="top" aria-pressed="false">俯视</button><label>聚焦 <select id="focus"><option value="-1">全线</option><option value="0">颗粒上料</option><option value="1">加盖拧盖</option><option value="2">检测分拣</option><option value="3">机器人搬运</option><option value="4">智能仓储</option></select></label></div></div>
 <div class="stage" id="stage"><canvas id="scene" aria-label="五站互联三维模型"></canvas><div id="phase" class="phase" role="status">待投料</div><div class="hint3d">拖动旋转 · 滚轮或双指缩放 · 用「聚焦」观察局部</div></div>
 <div id="stationCards" class="cards" aria-label="五站状态"></div>
-<div class="toolbar"><label>本批瓶数 <select id="batch"><option>4</option><option selected>8</option><option>12</option></select></label><button id="start">投料并自动运行</button><button id="step">单步联动</button><button id="pause">暂停</button><button id="reset">复位清线</button><label>速度 <select id="speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select></label></div><p id="hint" aria-live="polite">先用正常批次运行，再打开故障做对照。</p></section>
-<aside class="side"><section class="card"><div class="head"><h2>物料追踪</h2><small id="clock">0.0 仿真秒</small></div><div class="body"><div class="metrics"><div class="metric"><small>合格瓶</small><b id="pass">0</b></div><div class="metric"><small>剔除瓶</small><b id="reject">0</b></div><div class="metric"><small>组箱等候</small><b id="waiting">0 / 4 瓶</b></div><div class="metric"><small>已入库</small><b id="stored">0 箱</b></div></div><p id="inventory" class="muted">货架仓位</p><div class="bin" id="slots" aria-label="六个仓位"></div><div id="signals"></div></div></section>
-<section class="card"><div class="head"><h2>排故与复盘</h2></div><div class="body"><div class="ops"><label><input id="badSample" type="checkbox">本批加入 1 只少料瓶</label><label><input id="noCap" type="checkbox">加盖料筒缺盖</label><label><input id="noStock" type="checkbox">暂停仓储接收</label></div><p class="muted" id="faultHint">故障停位后，解除对应条件，观察整线是否自动接续。</p><ol id="events" class="events" aria-label="最近事件"></ol><details><summary>随堂测验 · 4 瓶中剔除 1 瓶，能出一箱吗？</summary><div class="questions"><button data-answer="no">能，按投料数装箱</button><button data-answer="yes">等第 4 只合格瓶</button></div><p id="feedback" class="muted" aria-live="polite"></p></details></div></section></aside></div>
-<footer>按第三章五站工艺组合。采用有限缓存、就绪交接与示意时序，机构外形、节拍和信号为教学模型。 <a href="https://mooc1.chaoxing.com/course-ans/ps/0ZH_5ycENNBzQEZ_gtz-9g==" target="_blank" rel="noopener">原课程</a></footer>
+<section id="ioPanel" aria-label="聚焦工位的实时信号" hidden><b id="ioTitle"></b><dl><dt>输入条件</dt><dd id="ioCondition"></dd><dt>输出动作</dt><dd id="ioOutput"></dd></dl><a id="unitLink" target="_blank" rel="noopener">打开单站练习</a></section>
+<div class="toolbar"><label>本批瓶数 <select id="batch"><option>4</option><option selected>8</option><option>12</option></select></label><button id="start">启动整线</button><button id="load">追加投料</button><button id="step">单步联动</button><button id="pause">暂停</button><button id="robotNext">启动机器人下一段</button><button id="reset">复位清线</button><label>速度 <select id="speed"><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select></label></div><p id="hint" aria-live="polite">先用正常批次运行，再打开故障做对照。</p></section>
+<aside class="side"><section class="card"><div class="head"><h2>物料追踪</h2><small id="clock">0.0 仿真秒</small></div><div class="body"><div class="metrics"><div class="metric"><small>合格瓶</small><b id="pass">0</b></div><div class="metric"><small>剔除瓶</small><b id="reject">0</b></div><div class="metric"><small>组箱等候</small><b id="waiting">0 / 4 瓶</b></div><div class="metric"><small>已入库</small><b id="stored">0 箱</b></div></div><p id="inventory" class="muted">货架仓位</p><div class="bin" id="slots" aria-label="六个仓位"></div><div id="signals"></div><div class="trace"><label>工件追踪 <select id="track"><option value="">选择瓶号</option></select></label><p id="tracking"></p></div></div></section>
+<section class="card"><div class="head"><h2>排故与复盘</h2></div><div class="body"><div class="ops"><label>本批首瓶 <select id="badSample"><option value="0">正常</option><option value="1">少料（2 颗）</option><option value="2">多料（4 颗）</option><option value="3">松盖</option><option value="4">缺盖</option></select></label>
+<label><input id="noWhite" type="checkbox">屏蔽白料检测</label><label><input id="noCap" type="checkbox">加盖料筒缺盖</label>
+<label><input id="noReject" type="checkbox">屏蔽剔除位反馈</label><label><input id="noStock" type="checkbox">暂停仓储接收</label>
+<label><input id="occupiedSlot" type="checkbox">预置目标仓位占用</label><label><input id="robotManual" type="checkbox">机器人分段手动启动</label></div><p class="muted" id="faultHint">故障停位后，解除对应条件，观察整线是否自动接续。</p><ol id="events" class="events" aria-label="最近事件"></ol><details><summary>随堂测验 · 4 瓶中剔除 1 瓶，能出一箱吗？</summary><div class="questions"><button data-answer="no">能，按投料数装箱</button><button data-answer="yes">等第 4 只合格瓶</button></div><p id="feedback" class="muted" aria-live="polite"></p></details></div></section></aside></div>
+<footer>按第三章五站工艺组合。实时 I/O 使用信号名称。设备尺寸、动作时长和站间缓存容量采用教学设定；缺盖状态的红灯 10 Hz 以文字显示。 <a href="https://mooc1.chaoxing.com/course-ans/ps/0ZH_5ycENNBzQEZ_gtz-9g==" target="_blank" rel="noopener">原课程</a></footer>
 </main><script>/*
 The MIT License
 
@@ -67,6 +74,7 @@ Object.assign(keyLight.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:.5,fa
 keyLight.shadow.normalBias=.026;keyLight.shadow.bias=-.0003;scene.add(keyLight);
 const fill=new THREE.DirectionalLight(0xa6dcff,1.55);fill.position.set(3,5,-6);scene.add(fill);
 const material=(color,roughness=.46,metalness=.25)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+
 function mesh(geometry,mat,x=0,y=0,z=0,parent=scene){
   const part=new THREE.Mesh(geometry,mat);part.position.set(x,y,z);part.castShadow=true;part.receiveShadow=true;parent.add(part);return part;
 }
@@ -93,6 +101,7 @@ function label(text,x,y,z,w,h,bg,fg,rotation=0){
   item.castShadow=false;
   return item;
 }
+
 const navy=material(0x3b637b,.40,.40),steel=material(0x91acbc,.34,.47),belt=material(0x253a49,.69,.05);
 const leaf=material(0x4aad99,.43,.14),yellow=material(0xeeb04d,.43,.18),kraft=material(0xbc8d5c,.73,.04);
 const blue=material(0x3a82cb,.43,.13),white=material(0xdfebdf,.49,.08),glass=material(0x91bac5,.47,.29);
@@ -118,34 +127,42 @@ function frameTable(x,z,w,d,y=H){
 function conveyor(x,z,w,d,y=H){
  frameTable(x,z,w,d,y-.07);box(x,y-.032,z,w,.074,d-.12,belt);
  for(const s of [-1,1])box(x,y+.002,z+s*d*.5,w,.096,.065,steel);
- for(let dx=-w/2+.10;dx<w/2;dx+=.27)box(x+dx,y+.007,z,.019,.011,d-.16,navy);
+ const marks=[], markMat=material(0x516c7a,.75,.02);
+ for(let n=.1;n<w;n+=.27)marks.push([box(x+n-w/2,y+.007,z,.022,.011,d-.16,markMat),n]);
  for(const s of [-1,1])shaft(x+s*(w/2-.08),y-.034,z,.099,d-.12,'z',steel);
+ let offset=0;
+ return dx=>{offset=(offset+dx+w)%w;for(const [mark,n] of marks)mark.position.x=x-w/2+(n+offset)%w;};
 }
 function tower(x,z,y=2.87){
  for(const s of [-1,1]){box(x+s*.43,(y+H)/2,z,.11,y-H,.15,navy);box(x+s*.43,H+.053,z,.24,.085,.20,steel);}
  box(x,y,z,1.03,.14,.27,steel);
 }
-function liftTool(x,z,y=2.63){
+function liftTool(x,z,y=2.63,rotating=false){
  const fixed=shaft(x,y, z,.13,.42,'y',steel),rod=shaft(x,y-.28,z,.048,.39,'y',steel),tip=shaft(x,y-.48,z,.13,.078,'y',leaf);
- return t=>{tip.position.y=y-.48-t*.42;rod.position.y=y-.28-t*.21;rod.scale.y=1+t;};
+ return (t,px=x,pz=z)=>{
+  fixed.position.x=rod.position.x=tip.position.x=px;
+  fixed.position.z=rod.position.z=tip.position.z=pz;
+  tip.position.y=y-.48-t*(rotating?.73:.42);rod.position.y=y-.28-t*(rotating?.37:.21);
+  rod.scale.y=1+t*(rotating?2:1);
+ };
 }
 function stampLamp(x,y,z){
  const lamp=material(0x547283,.48,.09);
  shaft(x,y,z,.085,.11,'y',lamp);return lamp;
 }
 function glow(lamp,color){lamp.color.set(color);lamp.emissive.set(color);lamp.emissiveIntensity=.33;}
-conveyor(-3.35,0,10.72,1.33);
-conveyor(-.74,1.56,2.61,1.02,H-.10);
+const mainLine=conveyor(-3.23,0,11.00,1.33);
+const rejectLine=conveyor(-.74,1.56,2.61,1.02,H-.10);
 label('废品支路',-.7,H-.25,2.13,.88,.14,'#263d52','#ffd59f');
-conveyor(-6.7,-1.41,3.20,.54,H+.04);
-tower(-6.35,0);const drop=liftTool(-6.35,0,2.58);
+const feedLoop=conveyor(-6.7,-1.41,3.20,.54,H+.04);
+tower(-6.35,-.40);
 for(const [x,mat] of [[-7.64,white],[-7.00,blue]]){
- shaft(x,1.99,-1.32,.22,1.21,'y',steel);
+ shaft(x,1.99,-1.32,.22,1.21,'y',glass);
  for(let i=0;i<4;i++)shaft(x,2.17+i*.12,-1.32,.17,.099,'y',mat);
 }
 tower(-4.65,0);tower(-3.53,0);
 const capping=liftTool(-4.65,0,2.55),spindle=liftTool(-3.53,0,2.55);
-shaft(-4.71,2.20,-.74,.235,1.0,'y',steel);
+shaft(-4.65,2.38,-.74,.235,1.0,'y',glass);
 for(let i=0;i<4;i++)shaft(-4.71,2.40+i*.14,-.74,.187,.076,'y',i%2?blue:white);
 tower(-1.55,0,2.77);tower(-1.55,.43,2.77);
 const scan=stampLamp(-1.55,2.94,.18),eject=box(-.93,H+.26,-.70,.28,.24,.23,yellow);
@@ -171,7 +188,7 @@ function bottle(){
  shaft(0,.25,0,.201,.44,'y',glass,g);
  shaft(0,.473,0,.146,.075,'y',glass,g);
  const cap=shaft(0,.539,0,.166,.073,'y',white,g,20);
- const markers=Array.from({length:3},(_,i)=>box(0,.146+i*.084,.193,.100,.046,.021,white,g));
+ const markers=Array.from({length:4},(_,i)=>box(0,.12+i*.073,.193,.100,.043,.021,white,g));
  g.userData={cap,markers};
  return g;
 }
@@ -179,11 +196,11 @@ function carton(width=1.28){
  const g=new THREE.Group();scene.add(g);
  box(0,.046,0,width,.09,1.05,kraft,g);
  for(const d of [-1,1]){
-  box(d*(width/2-.041),.205,0,.086,.32,1.04,kraft,g);
-  box(0,.205,d*.482,width-.11,.32,.085,kraft,g);
+  box(d*(width/2-.041),.322,0,.086,.52,1.04,kraft,g);
+  box(0,.322,d*.482,width-.11,.52,.085,kraft,g);
  }
- const lid=box(0,.405,0,width,.087,1.07,kraft,g);
- const tiles=packPoints.map(([x,z])=>box(x,.456,z,.22,.014,.17,white,g));
+ const lid=box(0,.626,0,width,.087,1.07,kraft,g);
+ const tiles=packPoints.map(([x,z])=>box(x,.677,z,.22,.014,.17,white,g));
  g.userData={lid,tiles};return g;
 }
 const bottlePool=Array.from({length:24},bottle);
@@ -196,12 +213,13 @@ const stockModels=Array.from({length:6},(_,i)=>{
  label(String(i+1)+' 号',x,y+.72,rackZ+.68,.31,.14,'#273d52','#daeffc');
  return p;
 });
-const axisX=6.65,axisZ=1.21;
+const axisX=6.65,axisZ=1.30;
 shaft(axisX,.24,axisZ,.62,.30,'y',navy);
-box(axisX,1.69,axisZ,.21,2.84,.22,navy);
-for(const x of [-.18,.18])shaft(axisX+x,1.69,axisZ,.033,2.73,'y',steel);
-const tray=box(axisX,1.14,axisZ-.33,.89,.095,.72,steel);
-const fork=box(axisX,1.14,axisZ-.79,.17,.09,.93,leaf);
+const liftAssembly=new THREE.Group();liftAssembly.position.set(axisX,0,axisZ);scene.add(liftAssembly);
+box(0,1.69,0,.21,2.84,.22,navy,liftAssembly);
+for(const x of [-.18,.18])shaft(x,1.69,0,.033,2.73,'y',steel,liftAssembly);
+const tray=box(0,1.14,.63,.89,.095,.72,steel,liftAssembly);
+const fork=box(0,1.14,.58,.16,.077,1,leaf,liftAssembly);
 label('包装交接台',5.21,H+.075,1.08,1.04,.14,'#293f52','#d9edf4');
 const lights=tagPositions.map(([,x,,z])=>stampLamp(x,H+.20,z+.81));
 let az=.22,el=.38,distance=18.8,viewMode='iso';
@@ -228,65 +246,295 @@ canvas.onpointermove=e=>{
 };
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,e=>touch.delete(e.pointerId)));
 canvas.addEventListener('wheel',e=>{e.preventDefault();distance=clamp(distance+Math.sign(e.deltaY)*.78,5.5,32);},{passive:false});
+
 function paintPackage(model,item,covered=true,n=4){
  model.visible=Boolean(item);
  if(!item)return;
  model.userData.lid.visible=covered;
  model.userData.tiles.forEach((t,i)=>{t.visible=i<n&&Boolean(item.labels?.[i]);t.material=item.labels?.[i]==='blue'?blue:white;});
 }
+
+const lessonUnits=Array.from({length:5},(_,STATION)=>{
+const stations=[
+ {name:'颗粒上料',plc:'H2U-3624MR-XP',goal:'观察双色选料、空瓶输送与真空机构怎样配合完成三粒填装。',setting:'物料顺序',options:['白料先被检出','先经过一颗蓝料'],faults:['屏蔽白料确认','屏蔽瓶定位反馈'],parts:'两条瓶输送带、双色料筒与推料缸、变频循环带、旋转真空填装头。',task:'先单步比较 50 Hz 正转和 20 Hz 反转，再屏蔽白料确认，观察 10 s 超时重试。',quiz:['何时允许下降装料？','取到白料就可以','填装头已转位且空瓶定位有效']},
+ {name:'加盖拧盖',plc:'H2U-1616MR-XP',goal:'观察推盖、压盖、复位和拧盖两个工位的联锁。',setting:'瓶盖颜色',options:['白盖','蓝盖'],faults:['料筒缺盖','屏蔽拧盖夹紧反馈'],parts:'加盖料筒、横推气缸、升降缸、两处定位气缸、拧盖电机。',task:'用“料筒缺盖”做到位等待，补盖后观察横推缸先退、升降缸再升。',quiz:['哪个信号允许拧盖电机启动？','落盖机构到位','拧盖工位夹紧反馈']},
+ {name:'检测分拣',plc:'H2U-3624MR-XP',goal:'逐项读取颗粒数量、盖色和旋紧状态，再看样品走哪条输送带。',setting:'待检样品',options:['白盖 · 3 颗 · 旋紧','蓝盖 · 3 颗 · 旋紧','2 颗 · 旋紧','4 颗 · 旋紧','3 颗 · 松盖','3 颗 · 缺盖'],faults:['屏蔽剔除位反馈','屏蔽颗粒检测'],parts:'主带、对射光纤龙门、旋紧检测、分拣推缸与废品辅带。',task:'对比白盖、蓝盖、少料、多料、松盖、缺盖六种样品，解释检测位和剔除位为什么分开。',quiz:['剔除缸何时动作？','一判定不合格就动作','不合格且瓶已到剔除位']},
+ {name:'工业机器人搬运',plc:'H2U-3232MT',goal:'分三段执行装四瓶、吸盒盖、按瓶盖颜色贴四个标签。',setting:'瓶盖顺序',options:['蓝、白、蓝、白','白、蓝、白、蓝'],faults:['屏蔽盒盖真空确认','第二瓶暂未到位'],parts:'夹爪和吸盘、底盒供送与定位、盒盖升降台、双色标签台。',task:'按课件分段启动。检查抓瓶用夹爪，盖盒与贴标用吸盘，贴四张后才回 pHome。',quiz:['标签颜色依据什么？','加盖时随机选择','盒内对应瓶位的瓶盖颜色']},
+ {name:'智能仓储',plc:'H2U-2416MT',goal:'从包装台吸盒，完全收回托盘后再旋转、升降并按仓位信号入库。',setting:'目标仓位',options:['顺序分配 1～6 号仓','1 号仓','2 号仓','3 号仓','4 号仓','5 号仓','6 号仓'],faults:['目标仓位预置占用','屏蔽真空确认'],parts:'旋转伺服、丝杆升降、拾取气缸、真空吸盘和六个仓位检测。',task:'预置占用后启动。观察堆垛机到位但推杆禁止伸出，取走占位盒后继续。',quiz:['什么条件下可以向货架转位？','只要吸盘有真空','包装盒已完全收进托盘']}
+];
+const verdicts=[
+ '合格 · 白盖 · 绿灯 1 Hz','合格 · 蓝盖 · 绿灯常亮','少料 · 红灯 1 Hz','多料 · 红灯 1 Hz','松盖 · 红灯常亮','缺盖 · 红灯 10 Hz（文字示意）'
+];
+const HOME=[-.82,2.63,.48];
+const smooth=x=>x*x*(3-2*x);
+function context(option,stock){
+ return {option,number:option===2?2:option===3?4:3,cover:STATION===2&&option===5?null:option===1?'blue':'white',
+ reject:option>=2,order:option?[0,1,0,1]:[1,0,1,0],slot:option?option-1:stock.findIndex(v=>!v)};
+}
+function initial(){
+ return {x:-3.73,z:0,clamp:0,clamp2:0,total:0,head:0,grain:false,gx:0,gy:H+.10,gz:-1.58,nozzleZ:-1.58,
+  detect:false,blueSample:false,cap:false,lid:false,lidz:-.65,lidY:2.14,spin:0,motor:false,spinHead:0,empty:false,push:0,
+  tool:HOME,toolType:'grip',grip:0,carry:false,coverTravel:false,cover:false,tags:0,tagTravel:-1,boxed:false,
+  turn:.42,lift:0,reach:0,stored:false,holding:false,vac:false,pushers:0,breed:0,rotary:0,beltA:false,beltB:false,freq:0,dir:0,
+  neck:false,counted:false,cameraRead:false,rejectAt:false,passed:false,grabClear:false,coverLocked:false};
+}
+function makePlan(c){
+ const steps=[];
+ const s=(name,signal,output,to={},options={})=>steps.push({name,signal,output,to,time:.45,...options});
+ const p=(name,input,out,to,time=.55)=>s(name,input,out,to,{time});
+ if(STATION===0){
+  s('A、B 推料并同步进空瓶','上料缸与填装头原位','A/B 推料缸 · 两条瓶输送带',{x:-2.55,breed:1},{profile:'push',begin:{beltA:true,beltB:true},end:{beltA:false,pushers:0},time:.85});
+  p('空瓶移到填装位，主带停','进料光电检测空瓶','主输送带',{x:0,beltB:true},.8);
+  s('定位气缸夹紧空瓶','填装位检测 · 主带停止','定位缸伸出',{clamp:1},{begin:{beltB:false}});
+  for(let i=0;i<3;i++){
+   const huntIndex=steps.length;
+   s('A/B 供料并缩回 · 第 '+(i+1)+' 粒选料','推料气缸可用','A 出 9 白 / B 出 2 蓝',{pushers:0},{retryOnly:i===0,profile:'push',begin:{breed:1,detect:false},time:.60});
+   s('第 '+(i+1)+' 粒 · 循环带高速正转','料粒进入选料带','变频器 50 Hz 正转',{gx:1.15,gz:-1.58,gy:H+.11},{begin:{gx:-1.9,grain:true,freq:50,dir:1,blueSample:c.option===1},time:.9});
+   if(c.option===1)s('蓝料通过，继续找白料','蓝料经过颜色传感器','保持 50 Hz 正转',{gx:2.0},{end:{gx:-1.08,blueSample:false},time:.45});
+   s('确认白料颜色','白料颜色确认反馈','保持 50 Hz 正转',{gx:1.30},{guard:'color',sensor:'白料确认',retry:huntIndex,wait:10,time:.22,end:{blueSample:false,detect:true}});
+   s('低速反转，送到吸取位置','白料确认有效','变频器 20 Hz 反转',{gx:0},{begin:{freq:20,dir:-1},end:{freq:0,dir:0},time:.85});
+   p('填装头在取料位下降','取料位到料 · 循环带已停','升降气缸下降',{head:.97});
+   s('真空吸住白料','取料下限位','吸盘通真空',{vac:true},{time:.34});
+   p('填装头带料上升','吸附确认','升降气缸上升',{head:0,gy:2.20});
+   p('旋转至瓶口上方','填装头上限位','转位气缸伸出',{nozzleZ:0,gz:0,rotary:1},.72);
+   s('填装头下降到瓶口','转位到位且空瓶夹紧','升降气缸下降',{head:.56,gy:1.91},{guard:'locate',sensor:'瓶定位',time:.62});
+   s('断真空，投入第 '+(i+1)+' 粒','填装下限位','真空关闭，颗粒落下',{gy:H+.29},{begin:{vac:false},end:{grain:false,total:i+1},time:.42});
+   p('填装头抬升','本次填装完成','升降气缸上升',{head:0});
+   p('填装头返回取料位','填装头上限位','转位气缸复位',{nozzleZ:-1.58,rotary:0});
+  }
+  p('松开瓶定位缸','瓶内已有 3 粒','定位缸缩回',{clamp:0});
+  s('送出填装瓶','定位缸退到位','主输送带运行',{x:3.83},{begin:{beltB:true},end:{beltB:false},time:1});
+ }else if(STATION===1){
+  s('送瓶到加盖位并停带','无盖瓶进料检测','主输送带',{x:-1.42},{begin:{beltB:true},end:{beltB:false},time:1.10});
+  p('加盖定位缸夹紧','加盖位光纤到位','加盖定位缸伸出',{clamp:1});
+  s('横推瓶盖到落料口','加盖夹紧且料筒有盖','横推气缸伸出',{lidz:0,pushers:1},{guard:'cap',sensor:'料筒有盖',begin:{lid:true,lidY:2.14},time:.65});
+  s('下降压盖并确认落盖','横推缸伸出限位','加盖升降缸下降',{head:1,lidY:H+.656},{end:{lid:false,cap:true},time:.75});
+  p('先退加盖横推缸','落盖完成','横推气缸缩回',{pushers:0});
+  p('抬起加盖升降缸','横推缸缩回限位','加盖升降缸缩回',{head:0});
+  p('松开加盖定位缸','加盖升降缸上限位','加盖定位缸缩回',{clamp:0});
+  s('输送至拧盖位并停带','加盖定位缸缩回','主输送带',{x:1.52},{begin:{beltB:true},end:{beltB:false},time:1.2});
+  p('拧盖定位缸夹紧','拧盖位光纤到位','拧盖定位缸伸出',{clamp2:1});
+  s('先启动拧盖电机','拧盖夹紧反馈','减速电机旋转',{spin:8},{guard:'clamp',sensor:'夹紧检测',begin:{motor:true},time:.42});
+  p('旋转中下降并拧紧','拧盖电机已启动','拧盖升降缸下降',{spinHead:1,spin:32},.85);
+  s('拧紧完成，电机停止','拧紧完成反馈','电机停转',{spin:38},{end:{motor:false,coverLocked:true},time:.52});
+  p('拧盖头抬升','电机停止','拧盖升降缸缩回',{spinHead:0});
+  p('松开拧盖定位缸','拧盖升降缸上限位','拧盖定位缸缩回',{clamp2:0});
+  s('拧紧瓶出料','夹具与拧盖头均复位','主输送带',{x:3.83},{begin:{beltB:true},end:{beltB:false},time:1});
+ }else if(STATION===2){
+  s('进入龙门前检测瓶盖高度','进料光电有效','主输送带',{x:-.86},{begin:{beltB:true},end:{neck:true},time:1.0});
+  s('光纤测颗粒数量','待检瓶位于检测区','对射光纤',{x:-.30},{guard:'sense',sensor:'颗粒检测',end:{counted:true},time:.64});
+  s('读取瓶盖颜色与旋紧结果','颗粒检测完成','检测结果锁存',{x:.09},{end:{cameraRead:true,detect:true},time:.55});
+  if(c.reject){
+   s('移至剔除位并等待确认','不合格结果已锁存','主输送带',{x:1.30},{end:{beltB:false},time:.73});
+   s('推出到废品辅带','剔除位反馈且不合格','剔除电磁阀',{push:1,z:1.46},{guard:'reject',sensor:'剔除位反馈',time:.73});
+   p('剔除缸退回','废品已移出主带','剔除缸缩回',{push:0});
+   p('废品辅带送出','剔除缸缩回限位','废品辅带',{x:3.78},.78);
+  }else s('合格瓶由主带放行','数量、瓶盖与旋紧判定合格','主输送带',{x:3.78},{end:{beltB:false,passed:true},time:1.10});
+ }else if(STATION===3){
+  const safe=(x,z)=>[x,3.09,z];
+  const source=[-2.48,1.96,.73],boxTop=[1.88,2.23,.65];
+  p('底盒推出，装箱台定位','机器人 pHome · 底盒有料','底盒推料与定位气缸',{boxed:true,clamp:1,pushers:1});
+  for(let j=0;j<4;j++){
+   if(j===1)s('出料位暂空，返回 pHome 等待','第二瓶未到位','机器人回安全原点',{tool:HOME},{onlyFault:'bottle',time:.56});
+   const tx=1.88+(j%2-.5)*.55,tz=.65+(Math.floor(j/2)-.5)*.50;
+   s('移到第 '+(j+1)+' 瓶取料上方','出料位有瓶','夹爪模式',{tool:safe(source[0],source[2]),grip:0},{guard:j===1?'bottle':'',sensor:'第二瓶检测',time:.6});
+   p('下降到抓取点','到取瓶上方','机器人下降',{tool:source});
+   p('夹爪闭合抓瓶','抓取点到位','夹爪闭合',{grip:1,carry:true},.40);
+   p('带瓶抬升离开输送带','夹紧确认','机器人上升',{tool:safe(source[0],source[2])},.55);
+   p('越过设备移到 '+(j+1)+' 号瓶位','已到安全高度','机器人平移',{tool:safe(tx,tz)},.72);
+   p('下降放瓶，张开夹爪','目标瓶位上方空闲','放瓶 / 夹爪打开',{tool:[tx,2.013,tz],total:j+1,carry:false,grip:0},.64);
+   p('空手退出包装盒','瓶已放好','机器人上升',{tool:safe(tx,tz)},.49);
+  }
+  p('四瓶装满，返回 pHome','已装 4 瓶','机器人回位 / A 台补位',{tool:HOME,breed:1,pushers:0});
+  s('第二段 · 选择吸盘并移向盒盖','装满四瓶，收到第二段启动','吸盘模式',{tool:safe(2.63,-1.68),toolType:'vacuum'},{checkpoint:true,time:.68});
+  p('下降接触盒盖','盒盖升降台有料','机器人下降',{tool:[2.63,1.48,-1.68]});
+  s('吸盘建立真空','盒盖真空确认','吸盘通真空',{coverTravel:true,vac:true},{guard:'vacuum',sensor:'真空开关',time:.32});
+  p('带盒盖抬升','盒盖吸紧','机器人上升',{tool:safe(2.63,-1.68)});
+  p('带盒盖越过包装工位','已到安全高度','机器人平移',{tool:safe(1.88,.65)},.68);
+  s('下降扣合盒盖，释放真空','箱位对齐','盒盖贴合',{tool:boxTop},{end:{cover:true,coverTravel:false,vac:false},time:.62});
+  p('盖盒后抬升','盒盖已放好','机器人上升',{tool:safe(1.88,.65)});
+  p('盖盒段回 pHome，盒盖台补位','脱离盒盖','机器人回位 / B 台上升',{tool:HOME,lift:1});
+  for(let j=0;j<4;j++){
+   const sx=c.order[j]?2.98:2.28,tx=1.88+(j%2-.5)*.55,tz=.65+(Math.floor(j/2)-.5)*.50;
+   s((j===0?'第三段 · ':'')+'移向'+(c.order[j]?'蓝':'白')+'色标签','第 '+(j+1)+' 位瓶盖颜色已读取','吸盘对准标签',{tool:safe(sx,-2.11)},{checkpoint:j===0,time:.60});
+   p('下降吸取第 '+(j+1)+' 张标签','标签取料点到位','吸盘通真空',{tool:[sx,1.52,-2.11],tagTravel:j,vac:true});
+   p('带标签抬升','已吸取标签','机器人上升',{tool:safe(sx,-2.11)});
+   p('移动到盒盖 '+(j+1)+' 号标签位','已到安全高度','机器人平移',{tool:safe(tx,tz)},.59);
+   s('下降贴标并释放真空','对应贴标点已对正','吸盘释放',{tool:[tx,2.28,tz]},{end:{tagTravel:-1,tags:j+1,vac:false},time:.52});
+   p('贴标头离开盒盖','标签已贴合','机器人上升',{tool:safe(tx,tz)});
+  }
+  p('四张贴完，再回 pHome','四张标签均完成','机器人回原点',{tool:HOME,toolType:'grip',clamp:0});
+ }else{
+  p('从原点转向包装台','包装台有箱，伸缩轴原位','转盘伺服',{turn:0,lift:0},.72);
+  p('升降对准包装台','转盘到取货位','升降伺服对位',{lift:.2});
+  p('伸出拾取气缸','转盘到取货位','拾取气缸伸出',{reach:1},.71);
+  s('吸盘建立真空','伸出限位与真空确认','真空吸取',{carry:true,vac:true},{guard:'vacuum',sensor:'真空开关'});
+  p('缩回，把整盒收进托盘','已取得包装盒','拾取气缸缩回',{reach:0,grabClear:true},.81);
+  p('收回后旋转到目标仓位','拾取缸缩回限位','转盘伺服转位',{turn:1,lift:.2},.86);
+  p('升降对准 '+(c.slot+1)+' 号仓','转盘到位','升降伺服对层',{lift:1},.79);
+  s('确认空仓后伸出入库','目标仓位无货','拾取气缸伸出',{reach:1},{guard:'slot',sensor:'目标仓位为空',time:.83});
+  s('破真空，包装盒留在仓位','伸入到位','真空释放',{vac:false},{end:{stored:true,carry:false},store:true,time:.35});
+  p('拾取气缸缩回','包装盒留在仓位','拾取气缸缩回',{reach:0},.77);
+  p('升降退出货架高度','拾取缸缩回到位','升降伺服回待机高度',{lift:0},.65);
+  p('转盘回原点','升降退出货架','转盘伺服回原位',{turn:.42},.77);
+ }
+ return steps;
+}
+
+return {stations,verdicts,context,initial,makePlan};
+});
+const bottleX=[
+ x=>x<=0?lerp(-8.47,-6.35,(x+3.73)/3.73):lerp(-6.35,-5.98,x/3.83),
+ x=>x<=-1.42?lerp(-5.34,-4.65,(x+3.73)/2.31):x<=1.52?lerp(-4.65,-3.53,(x+1.42)/2.94):lerp(-3.53,-2.76,(x-1.52)/2.31),
+ x=>x<=-.30?lerp(-2.50,-1.55,(x+3.73)/3.43):x<=1.30?lerp(-1.55,-.93,(x+.30)/1.60):lerp(-.93,.18,(x-1.30)/2.48)
+];
+const feedPivot=-.76, feedGrain=shaft(-6.35,H+.13,-1.52,.087,.115,'y',white);
+const feedRods=[-7.64,-7.0].map(x=>shaft(x,1.53,-1.66,.047,.38,'z',steel));
+const feedMaterial=Array.from({length:11},(_,i)=>shaft(-8.14+i*.19,H+.125,i>8?-1.26:-1.54,.054,.077,'y',i>8?blue:white));
+const feedSupport=box(-6.35,2.68,feedPivot,.19,.13,.84,steel), feedHead=liftTool(-6.35,0,2.68,true);
+const feedClamp=box(-6.35,H+.24,-.56,.23,.16,.20,yellow);
+const feedLamp=stampLamp(-5.75,H+.26,-1.42);
+const capSlide=box(-4.65,2.12,-.74,.29,.08,.40,yellow);
+const capPiece=shaft(-4.65,2.19,-.74,.16,.066,'y',white);
+const capClamps=[-4.65,-3.53].map(x=>box(x,H+.24,.57,.24,.16,.20,yellow));
+const spinner=new THREE.Group();spinner.position.set(-3.53,2.13,0);scene.add(spinner);
+shaft(0,0,0,.16,.14,'y',yellow,spinner,12);box(.145,0,0,.046,.12,.048,belt,spinner);
+const sensorBeam=box(-1.55,H+.39,0,.02,.016,1.12,material(0xf0877b,.4,.1));
+const capAlarm=stampLamp(-4.48,2.93,0);
+const suction=shaft(0,0,0,.10,.065,'y',leaf);
+const mobileLid=box(0,0,0,1.28,.087,1.07,kraft);
+const mobileTag=box(0,0,0,.22,.021,.17,white);
+const spareLid=box(3.25,H+.09,-1.80,1.29,.095,1.07,kraft);
+for(const [x,c] of [[3.00,white],[3.52,blue]])box(x,H+.075,-2.27,.22,.022,.17,c);
+const handoffBelt=conveyor(4.43,.25,1.62,1.36);
+const liftVac=shaft(0,0,0,.16,.09,'y',leaf,liftAssembly);
+const feederBelt=conveyor(-7.25,-.73,2,.52,H-.018);
+const highlighted=new THREE.Mesh(new THREE.TorusGeometry(.27,.018,8,28),new THREE.MeshBasicMaterial({color:0x87fff0}));
+highlighted.rotation.x=Math.PI/2;scene.add(highlighted);
+const visualPause=()=>!operational();
+const stationPoses=()=>jobs.map((job,i)=>job?.pose||lessonUnits[i].initial());
+function robotCoordinates([x,y,z]){
+ const rx=x<-.82?lerp(1.25,2.08,(x+2.48)/1.66):x<=1.88?lerp(2.08,3.18,(x+.82)/2.70):3.18+(x-1.88)*.68;
+ const rz=z>.15?z-.40:z-.10;
+ return V(rx,y-.07,rz);
+}
 function drawLine(){
  if(!renderer)return;
  let k=0;
- const showBottle=(p,x,y,z,grains=p.grains,tight=p.tight)=>{
+ highlighted.visible=false;
+ const tracked=bottles[$('track').selectedIndex-1];
+ const showBottle=(p,x,y,z,grains=p.grains,cap=p.cap)=>{
   const g=bottlePool[k++];if(!g)return;
-  g.visible=true;g.position.set(x,y,z);g.userData.cap.visible=tight;g.userData.cap.material=p.color==='blue'?blue:white;
+  g.visible=true;g.position.set(x,y,z);g.userData.cap.visible=cap;g.userData.cap.material=p.color==='blue'?blue:white;
+  g.userData.cap.position.y=p.sample===3?.58:.539;
   g.userData.markers.forEach((m,i)=>m.visible=i<grains);
+  if(p===tracked){highlighted.visible=true;highlighted.position.set(x,y+.026,z);}
  };
  const [a,b,c,r,w]=jobs;
- if(a)showBottle(a.item,lerp(-8.44,-5.93,a.t),H,0,Math.floor(clamp((a.t-.55)/.45,0,1)*(a.item.underfill?2:3)+1e-7));
- if(b)showBottle(b.item,lerp(-5.46,-2.61,b.t),H,0,b.item.grains,b.t>.56);
- if(c){
-   const divert=rejectBottle(c.item)?clamp((c.t-.58)/.42,0,1):0;
-   showBottle(c.item,lerp(-2.29,rejectBottle(c.item)?.38:.94,c.t),H-.10*divert,1.56*divert);
+ const [va,vb,vc,vr,vw]=stationPoses();
+ if(a){
+  const z=va.x<=-2.55?lerp(-.72,0,(va.x+3.73)/1.18):0;
+  showBottle(a.item,bottleX[0](va.x),H,z);
  }
- if(lastReject)showBottle(lastReject,.38,H-.10,1.56);
- buffers[0].forEach((p,i)=>showBottle(p,-5.79+i*.43,H,0));
- buffers[1].forEach((p,i)=>showBottle(p,-2.51+i*.43,H,0));
- buffers[2].forEach((p,i)=>showBottle(p,1.06-i*.53,H,.04));
- drop(a?Math.sin(Math.PI*a.t)*.66:0);
- capping(b&&b.t<.58?Math.sin(b.t/.58*Math.PI)*.89:0);
- spindle(b&&b.t>.50?Math.sin((b.t-.50)*2*Math.PI)*.91:0);
- glow(scan,c?(c.t<.48?0x4fa6ef:rejectBottle(c.item)?0xed7466:0x64e2a5):0x57798b);
- eject.position.z=c&&rejectBottle(c.item)&&c.t>.60?lerp(-.70,.50,Math.sin((c.t-.60)/.40*Math.PI)):-.70;
- const hand=V(2.0,2.94,-.45);
+ if(b)showBottle(b.item,bottleX[1](vb.x),H,0,b.item.grains,vb.cap&&(b.item.sample!==4||!vb.coverLocked));
+ if(c)showBottle(c.item,bottleX[2](vc.x),H-.10*(vc.z/1.46),vc.z);
+ if(lastReject)showBottle(lastReject,.46,H-.10,1.57);
+ const routes=[[-5.98,-5.34],[-2.76,-2.50],[.18,1.74]];
+ for(let i=0;i<3;i++)buffers[i].forEach(({item,progress},idx)=>{
+  const [from,to]=routes[i],offset=idx*(i===2?.43:.38);
+  const z=i===2?Math.sin(Math.PI*progress)*.08:0;
+  showBottle(item,lerp(from,to-offset,progress),H,z);
+ });
+ const turn=Math.PI*(1-va.rotary);
+ const tipX=-6.35+.76*Math.sin(turn),tipZ=feedPivot+.76*Math.cos(turn);
+ feedHead(va.head,tipX,tipZ);
+ feedSupport.position.set((-6.35+tipX)/2,2.67,(feedPivot+tipZ)/2);
+ feedSupport.rotation.y=Math.atan2(tipX+6.35,tipZ-feedPivot);
+ feedSupport.scale.z=.99;
+ feedGrain.visible=va.grain;
+ feedGrain.material=va.blueSample?blue:white;
+ feedGrain.position.set(va.vac?tipX:-6.35+va.gx*.67,va.gy+.058,va.vac?tipZ:va.gz);
+ feedRods.forEach(x=>x.position.z=-1.68+.22*va.pushers);
+ feedMaterial.forEach((m,i)=>{
+  m.visible=Boolean(a&&va.breed)&&i>=va.total;
+  m.position.x=-8.10+((i*.18+Math.max(0,va.freq?va.gx+1.93:0))%2.18);
+ });
+ feedClamp.position.z=-.63+va.clamp*.34;
+ glow(feedLamp,va.detect?0x6be7aa:va.freq?0x4fa6ef:0x587685);
+ capSlide.position.z=-.83+vb.pushers*.54;
+ capPiece.visible=vb.lid;capPiece.material=b?.item.color==='blue'?blue:white;
+ capPiece.position.set(-4.65,vb.lidY-.005,vb.lidz);
+ capping(vb.head);spindle(vb.spinHead);
+ spinner.position.y=2.25-vb.spinHead*.31;spinner.rotation.y=vb.spin;
+ capClamps.forEach((m,i)=>m.position.z=.59-(i?vb.clamp2:vb.clamp)*.31);
+ glow(capAlarm,b?.state==='gate'&&checked('noCap')?0xee7766:0x587685);
+ sensorBeam.visible=Boolean(c&&Math.abs(vc.x+.3)<.56);
+ const verdict=vc.detect&&c;
+ const oneHz=verdict&&[0,2,3].includes(c.ctx.option);
+ const lit=!oneHz||(simTime%1)<.56;
+ glow(scan,!c?0x57798b:!verdict?0x4fa6ef:!lit?0x596b77:rejected(c.item)?0xed7466:0x64e2a5);
+ eject.position.z=lerp(-.70,.59,vc.push);
+ const hand=robotCoordinates(vr.tool);
+ const direction=hand.clone().sub(base), dist=direction.length(), axis=direction.normalize();
+ const l1=2.04,l2=1.86,along=(l1*l1-l2*l2+dist*dist)/(2*dist);
+ let vertical=V(0,1,0).addScaledVector(axis,-axis.y);
+ if(vertical.lengthSq()<.001)vertical=V(0,0,-1);
+ const joint=base.clone().addScaledVector(axis,along).addScaledVector(vertical.normalize(),Math.sqrt(Math.max(0,l1*l1-along*along)));
+ link(arm1,base,joint);link(arm2,joint,hand);elbow.position.copy(joint);wrist.position.copy(hand);
+ fingers.forEach((m,i)=>{
+  m.visible=vr.toolType==='grip';m.position.copy(hand).add(V((i?1:-1)*lerp(.23,.15,vr.grip),-.13,0));
+ });
+ suction.visible=vr.toolType!=='grip';suction.position.copy(hand).add(V(0,-.135,0));
+ mobileLid.visible=vr.coverTravel;mobileLid.position.copy(hand).add(V(0,-.17,0));
+ mobileTag.visible=vr.tagTravel>=0;mobileTag.position.copy(hand).add(V(0,-.18,0));
+ mobileTag.material=r?.item.bottles[vr.tagTravel]?.color==='blue'?blue:white;
+ spareLid.visible=!vr.cover&&!vr.coverTravel;
  if(r){
-   if(r.t<.63){
-     const p=r.t/.63*4,index=Math.min(3,Math.floor(p)),f=p-index;
-     const [dx,dz]=packPoints[index];
-     hand.set(lerp(.87,3.18+dx,f),1.92+.92*Math.sin(f*Math.PI),lerp(.03,.23+dz,f));
-     for(let i=0;i<index;i++){const [x,z]=packPoints[i];showBottle(r.item.bottles[i],3.18+x,H+.05,.23+z);}
-     showBottle(r.item.bottles[index],hand.x,hand.y-.62,hand.z);
-   }else{
-     const p=(r.t-.63)/.37;
-     hand.set(lerp(3.25,3.18,p),1.93+Math.sin(p*6*Math.PI)**2*.68,lerp(-1.81,.24,p));
+  for(let i=0;i<4;i++){
+   const item=r.item.bottles[i], [dx,dz]=packPoints[i];
+   if(i<vr.total&&!vr.cover)showBottle(item,3.18+dx,H+.08,.25+dz);
+   if(i===vr.total){
+    if(vr.carry)showBottle(item,hand.x,hand.y-.62,hand.z);
+    else showBottle(item,1.25,H,.33);
    }
+   if(i>vr.total)showBottle(item,1.67+(i-vr.total-1)*.37,H,.72);
+  }
  }
  for(let i=k;i<bottlePool.length;i++)bottlePool[i].visible=false;
- const joint=base.clone().lerp(hand,.49).add(V(0,.56,-.27));
- link(arm1,base,joint);link(arm2,joint,hand);elbow.position.copy(joint);wrist.position.copy(hand);
- fingers.forEach((m,i)=>m.position.copy(hand).add(V(i?.14:-.14,-.16,0)));
- packModel.position.set(3.18,H,.23);
- paintPackage(packModel,r?{labels:r.item.bottles.map(p=>p.color)}:null,r&&r.t>.75,r?Math.floor(clamp((r.t-.77)/.23,0,1)*4):0);
- bufferModel.position.set(5.21,H,.25);paintPackage(bufferModel,buffers[3][0]);
- paintPackage(liftedModel,w?.item);
- if(w){
-  const i=w.slot,p=w.t,d=clamp((p-.32)/.68,0,1),sx=shelfX[i%3],sy=shelfY[Math.floor(i/3)];
-  liftedModel.position.set(lerp(5.21,sx,d),lerp(H,sy,d)+.47*Math.sin(d*Math.PI),lerp(.25,rackZ,d));
-  tray.position.set(lerp(axisX,sx,d),liftedModel.position.y-.058,lerp(axisZ-.33,rackZ,d));
-  fork.position.copy(tray.position).add(V(0,0,.27));
- }else{tray.position.set(axisX,1.14,axisZ-.33);fork.position.set(axisX,1.14,axisZ-.79);}
- stockModels.forEach((m,i)=>paintPackage(m,slots[i]));
- lights.forEach((l,i)=>{const mode=stationStatus(i)[1];glow(l,mode==='block'?0xe7a466:mode==='run'?0x6be7aa:0x587685);});
+ packModel.position.set(3.18,H,.25);
+ const boxQueue=buffers[3][0];
+ paintPackage(packModel,r&&vr.boxed?r.item:null,vr.cover,vr.tags);
+ bufferModel.position.set(lerp(3.18,5.21,boxQueue?.progress||0),H,.25);
+ paintPackage(bufferModel,boxQueue?.item);
+ const i=w?.slot||0,x=shelfX[i%3],y=shelfY[Math.floor(i/3)];
+ const srcAngle=Math.atan2(5.21-axisX,.25-axisZ);
+ let dstAngle=Math.atan2(x-axisX,rackZ-axisZ);
+ if(dstAngle-srcAngle< -Math.PI)dstAngle+=Math.PI*2;
+ if(dstAngle-srcAngle>Math.PI)dstAngle-=Math.PI*2;
+ const ang=lerp(srcAngle,dstAngle,vw.turn);
+ liftAssembly.rotation.y=ang;
+ const reach=lerp(Math.hypot(5.21-axisX,.25-axisZ),Math.hypot(x-axisX,rackZ-axisZ),vw.turn);
+ const liftY=lerp(H-.045,y-.045,Math.max(0,(vw.lift-.2)/.8));
+ const armReach=lerp(.70,reach,vw.reach);
+ tray.position.y=liftY;fork.position.set(0,liftY,.5+armReach/2);fork.scale.z=armReach;
+ liftVac.position.set(0,liftY+.078,armReach);
+ liftAssembly.updateMatrixWorld(true);
+ paintPackage(liftedModel,w&&!vw.stored?w.item:null);
+ if(vw.carry)liftedModel.position.copy(liftVac.getWorldPosition(V(0,0,0))).add(V(0,-.034,0));
+ else liftedModel.position.set(5.21,H,.25);
+ stockModels.forEach((m,i)=>paintPackage(m,slots[i]||(isOccupied(i)?{labels:[]}:null)));
+ if(tracked&&!highlighted.visible){
+  const box=slots.findIndex(s=>s?.bottles.includes(tracked));
+  const src=box>=0?stockModels[box]:w?.item.bottles.includes(tracked)&&!vw.stored?liftedModel:boxQueue?.item.bottles.includes(tracked)?bufferModel:r?.item.bottles.includes(tracked)&&vr.cover?packModel:null;
+  if(src){highlighted.visible=true;highlighted.position.copy(src.position).add(V(0,.643,0));}
+ }
+ if(!visualPause()){
+  feedLoop(va.dir*.025*(va.freq/20));feederBelt(va.beltA?.027:0);
+  mainLine((va.beltB||vb.beltB||vc.beltB||buffers.slice(0,3).some(q=>q.some(e=>e.progress<1)))?.032:0);
+  rejectLine(c&&rejected(c.item)&&vc.z>1.44&&vc.x<3.75?.024:0);
+  handoffBelt(boxQueue&&boxQueue.progress<1?.021:0);
+ }
+ lights.forEach((l,i)=>{const status=stationStatus(i)[1];glow(l,status==='block'?0xe7a466:status==='run'?0x6be7aa:0x587685);});
  camera.position.set(look.x+distance*Math.cos(el)*Math.sin(az),look.y+distance*Math.sin(el),look.z+distance*Math.cos(el)*Math.cos(az));
  camera.lookAt(look);renderer.render(scene,camera);
  for(const {node,v} of tags){
@@ -296,188 +544,308 @@ function drawLine(){
 }
 
 const names=['颗粒上料','加盖拧盖','检测分拣','机器人搬运','智能仓储'];
-const durations=[3.2,2.45,1.82,4.10,2.35], capacity=[2,2,4,1];
-const jobs=Array(5).fill(null),buffers=Array.from({length:4},()=>[]),slots=Array(6).fill(null),pending=[];
+const units=['01-feeding','02-capping','03-sorting','04-robot','05-storage'];
+const capacity=[2,2,4,1];
+const jobs=Array(5).fill(null),buffers=capacity.map(()=>[]),slots=Array(6).fill(null),pending=[];
+const events=[], bottles=[];
 const counters={id:0,box:0,pass:0,reject:0,stored:0};
-const events=[];
-let mode='idle',simTime=0,lastFrame=0,painted=0,hadInput=false,version=0,paintedEvents=-1;
-let hint='先用正常批次运行，再打开故障做对照。', lastReject=null;
+const guards={color:'noWhite',cap:'noCap',reject:'noReject',slot:'occupiedSlot'};
+let mode='idle', simTime=0, lastFrame=0, painted=0, lastReject=null, version=0, renderedEvents=-1;
+let hint='先投 8 瓶观察整线，再改变一个条件排查停位。';
 const operational=()=>mode==='auto'||mode==='step';
-const elem=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
-const text=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
-const stationElements=names.map((n,i)=>{
- const node=elem('div','');node.className='station';
- const status=elem('span','待料');
- node.append(elem('b',(i+1)+' '+n),status);$('stationCards').append(node);return {node,status};
+const checked=id=>$(id).checked;
+const elem=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n;};
+const text=(id,v)=>update($(id),v);
+function update(el,v){if(el.textContent!==String(v))el.textContent=v;}
+function log(message){
+ events.unshift({time:simTime,message});
+ if(events.length>180)events.pop();
+ version++;
+}
+function tagItem(item,location){
+ item.location=location;
+}
+const cards=names.map((n,i)=>{
+ const node=elem('button','');node.type='button';node.className='station';
+ const title=elem('b',(i+1)+' '+n),status=elem('span','待料'),identity=elem('small','');
+ node.append(title,status,identity);$('stationCards').append(node);
+ node.onclick=()=>{$('focus').value=i;view(viewMode);refresh();};
+ return {node,status,identity};
 });
 const slotElements=slots.map((_,i)=>{
- const btn=elem('button',(i+1)+'号 · 空');btn.type='button';btn.disabled=true;
+ const btn=elem('button',(i+1)+'号 · 空');btn.type='button';
  btn.onclick=()=>{
-  if(!slots[i])return;
-  log('取出 '+slots[i].id+'，'+(i+1)+' 号仓位释放。');slots[i]=null;
-  hint='仓位已释放。自动模式下，等待入库的包装盒将接续。';
+  if(slots[i]){
+   const item=slots[i];slots[i]=null;
+   for(const p of item.bottles)tagItem(p,'随 '+item.id+' 从 '+(i+1)+' 号仓取出');
+   log('取出 '+item.id+'，'+(i+1)+' 号仓位释放。');
+  }else if(isOccupied(i)){
+   $('occupiedSlot').checked=false;log('取走 '+(i+1)+' 号仓的模拟占位盒。');
+  }
+  refresh();
  };
  $('slots').append(btn);return btn;
 });
-function log(message){
- events.unshift({time:simTime,message});
- if(events.length>18)events.pop();
- version++;
-}
 function inputBatch(){
- const size=Number($('batch').value),fault=$('badSample').checked;
+ const size=Number($('batch').value),sample=Number($('badSample').value);
+ if(pending.length+size>24){hint='投料区最多暂存 24 瓶，请等待出料。';return;}
  for(let i=0;i<size;i++){
   const id=++counters.id;
-  pending.push({id:'瓶 '+String(id).padStart(2,'0'),color:id%2?'blue':'white',underfill:fault&&i===0,grains:0,tight:false});
+  const item={id:'瓶 '+String(id).padStart(2,'0'),color:id%2?'blue':'white',sample:i===0?sample:0,grains:0,tight:false,cap:false};
+  pending.push(item);bottles.push(item);tagItem(item,'待上料');
+  $('track').add(new Option(item.id,String(id-1)));
  }
- hadInput=true;
- log('投入 '+size+' 只空瓶'+(fault?'，首瓶模拟少装 1 颗。':'。'));
+ log('投入 '+size+' 只空瓶'+(sample?'，'+$('badSample').selectedOptions[0].textContent+'。':'。'));
 }
 function reset(){
  jobs.fill(null);buffers.forEach(q=>q.length=0);slots.fill(null);pending.length=0;
- Object.keys(counters).forEach(k=>counters[k]=0);
- events.length=0;lastReject=null;version++;mode='idle';simTime=0;hadInput=false;
- hint='已清线。可重新选择批量和故障条件。';
+ bottles.length=0;events.length=0;
+ $('track').replaceChildren(new Option('选择瓶号',''));
+ for(const k of Object.keys(counters))counters[k]=0;
+ lastReject=null;mode='idle';simTime=0;version++;
+ hint='已清线，当前故障设定可继续用于下一轮。';
 }
-$('reset').onclick=reset;
+$('reset').onclick=()=>{reset();refresh();};
+$('load').onclick=()=>{inputBatch();refresh();};
 $('start').onclick=()=>{
- if(!pending.length&&!jobs.some(Boolean)&&!buffers.some((q,i)=>i===2?q.length>=4:q.length)){
-  inputBatch();
- }else if(mode==='idle'&&buffers[2].length>0&&buffers[2].length<4){
-  inputBatch();
- }
- mode='auto';hint='自动运行。各站根据工位完成信号和下游容量交接。';
+ if(!counters.id || drained())inputBatch();
+ mode='auto';hint='自动联动。点击工位卡片可放大设备并查看 I/O。';
+ refresh();
 };
 $('step').onclick=()=>{
- if(!hadInput||mode==='idle'&&!jobs.some(Boolean)&&!pending.length&&buffers.every((q,i)=>i===2?q.length<4:!q.length))inputBatch();
- mode='step';hint='推进到下一条动作或物料交接事件。';
+ if(!counters.id)inputBatch();
+ mode='step';hint='推进到下一条动作或交接事件。';
+ refresh();
 };
-$('pause').onclick=()=>{mode='pause';hint='整线已暂停，物料与站间缓存保留。可继续或单步联动。';};
-for(const id of ['noCap','noStock'])$(id).onchange=()=>{
- log(id==='noCap'?($('noCap').checked?'模拟料筒缺盖。':'已补盖，恢复加盖许可。'):($('noStock').checked?'撤销仓储接收许可。':'恢复仓储接收许可。'));
+$('pause').onclick=()=>{mode='pause';hint='整线暂停，当前工件位置与缓存保持。';refresh();};
+$('focus').onchange=()=>{view(viewMode);refresh();};
+$('track').onchange=refresh;
+for(const id of ['noWhite','noCap','noReject','noStock','occupiedSlot','robotManual']){
+ $(id).onchange=()=>{
+  log($(id).parentElement.textContent.trim()+' · '+(checked(id)?'启用':'解除'));
+  if(id==='robotManual'&&!checked(id)&&jobs[3]?.state==='checkpoint')jobs[3].permit=true;
+  refresh();
+ };
+}
+$('robotNext').onclick=()=>{
+ if(jobs[3]?.state!=='checkpoint')return;
+ jobs[3].permit=true;log('收到机器人下一段启动指令');
+ if(!operational())mode='auto';
+ refresh();
 };
 document.querySelectorAll('[data-answer]').forEach(btn=>btn.onclick=()=>{
- text('feedback',btn.dataset.answer==='yes'?'正确。组箱按合格瓶计数，剔除品不会进入机器人缓存。':'先观察“合格瓶”和“组箱等候”。废品由第 3 站剔除。');
+ text('feedback',btn.dataset.answer==='yes'?'正确。三只合格瓶会留在组箱区，等待第 4 只合格瓶。':'查看组箱缓存，废品已由第 3 站分流。');
 });
-const rejectBottle=p=>p.grains!==3||!p.tight;
+const sortOption=p=>p.sample===1?2:p.sample===2?3:p.sample===3?4:p.sample===4?5:p.color==='blue'?1:0;
+const rejected=p=>p.grains!==3||!p.cap||!p.tight;
+const readyEntry=q=>q[0]?.progress===1;
+const occupiedIndex=()=>jobs[4]?.slot??slots.findIndex(s=>!s);
+const isOccupied=i=>Boolean(slots[i])||(checked('occupiedSlot')&&i===occupiedIndex());
+function stationJob(i,item,option=0,slot=null){
+ const lesson=lessonUnits[i], ctx=lesson.context(option,slots);
+ if(i===3)ctx.order=item.bottles.map(p=>p.color==='blue'?1:0);
+ if(i===4)ctx.slot=slot;
+ const plan=lesson.makePlan(ctx);
+ if(i===0&&item.sample===1){
+  const from=plan.findIndex(s=>s.name.includes('第 3 粒 ·'));
+  if(from>=0){
+   const retry=plan[from+1]?.retry;
+   const exit=plan.findIndex(s=>s.name==='松开瓶定位缸');
+   plan.splice(Number.isInteger(retry)?retry:from-1,exit-(Number.isInteger(retry)?retry:from-1));
+   plan.find(s=>s.name==='松开瓶定位缸').signal='少料试件 · 瓶内 2 粒';
+  }
+ }
+ return {item,ctx,plan,pose:lesson.initial(),k:0,t:0,delay:0,state:'ready',base:null,slot};
+}
 function addJob(i){
  if(jobs[i])return false;
+ let j;
  if(i===0){
   if(!pending.length)return false;
-  const item=pending.shift();jobs[i]={item,t:0};
-  log(item.id+' 进入上料站。');return true;
+  const p=pending.shift();
+  j=stationJob(i,p,p.color==='blue'?1:0);
+  tagItem(p,'颗粒上料');
+ }else if(i===3){
+  const q=buffers[2];
+  if(q.length<4||q.slice(0,4).some(b=>b.progress<1))return false;
+  const group=q.splice(0,4).map(e=>e.item);
+  const id='箱 '+String(++counters.box).padStart(2,'0');
+  j=stationJob(i,{id,bottles:group,labels:group.map(p=>p.color)});
+  for(const p of group)tagItem(p,'机器人组箱 · '+id);
+  log(id+' 组入 '+group.map(p=>p.id).join('、'));
+ }else{
+  const slot=i===4?slots.findIndex(v=>!v):null;
+  if(!readyEntry(buffers[i-1])||(i===4&&(slot<0||checked('noStock'))))return false;
+  const {item}=buffers[i-1].shift();
+  j=stationJob(i,item,i===2?sortOption(item):i===1&&item.color==='blue'?1:0,slot);
+  if(i<3)tagItem(item,names[i]);
+  else for(const p of item.bottles)tagItem(p,item.id+' 等待入 '+(slot+1)+' 号仓');
  }
- if(i===3&&buffers[2].length>=4){
-  const bottles=buffers[2].splice(0,4);
-  const item={id:'箱 '+String(++counters.box).padStart(2,'0'),bottles};
-  jobs[i]={item,t:0};log(item.id+' 开始组箱，含 '+bottles.map(p=>p.id).join('、')+'。');return true;
- }
- if(i===3||!buffers[i-1].length)return false;
- const slot=i===4?slots.findIndex(x=>!x):null;
- if(i===4&&($('noStock').checked||slot<0))return false;
- const item=buffers[i-1].shift();
- jobs[i]={item,t:0,slot};
- log(item.id+(i===1?' 交接到加盖拧盖站。':i===2?' 进入检测龙门。':' 由仓储接收，目标 '+(slot+1)+' 号位。'));
+ jobs[i]=j;log(j.item.id+' 进入'+names[i]+'站'+(i===4?' · '+(j.slot+1)+' 号仓':''));
  return true;
 }
-function completeJob(i){
- const job=jobs[i];
- if(!job||job.t<1)return false;
- const item=job.item;
- const rejected=i===2&&rejectBottle(item);
- if(i<4&&!rejected&&buffers[i].length>=capacity[i])return false;
- if(i===0){
-   item.grains=item.underfill?2:3;
-   log(item.id+' 填装 '+item.grains+' 颗颗粒，送往加盖。');
- }else if(i===1){
-   item.tight=true;log(item.id+' 已'+(item.color==='blue'?'加蓝盖':'加白盖')+'并旋紧。');
- }else if(i===2){
-   if(rejected){counters.reject++;lastReject=item;log(item.id+' 不合格，已推出到废品支路。');}
-   else{counters.pass++;log(item.id+' 合格，进入机器人缓存。');}
- }else if(i===3){
-   item.labels=item.bottles.map(p=>p.color);
-   log(item.id+' 盖盒并按 '+item.labels.map(x=>x==='blue'?'蓝':'白').join('、')+' 完成贴标。');
- }else{
-   slots[job.slot]=item;counters.stored++;
-   log(item.id+' 已入 '+(job.slot+1)+' 号仓。');
+function release(i,j){
+ const item=j.item,isReject=i===2&&rejected(item);
+ if(i<4&&!isReject&&buffers[i].length>=capacity[i])return false;
+ if(i===0)log(item.id+' 实装 '+item.grains+' 颗 → 加盖缓存');
+ if(i===1)log(item.id+' → 检测缓存');
+ if(i===2){
+  if(isReject){counters.reject++;lastReject=item;tagItem(item,'废品支路 · '+lessonUnits[2].verdicts[j.ctx.option]);}
+  else{counters.pass++;tagItem(item,'检测合格 · 机器人组箱缓存');}
+  log(item.id+' '+lessonUnits[2].verdicts[j.ctx.option]+' → '+(isReject?'废品支路':'组箱缓存'));
  }
- if(i<4&&!rejected)buffers[i].push(item);
- jobs[i]=null;return true;
+ if(i===3){for(const p of item.bottles)tagItem(p,item.id+' 已盖盒贴标 · 包装交接');log(item.id+' 盖盒贴标完成 → 包装交接');}
+ if(i===4)log(item.id+' 堆垛机复位，下一箱可接收');
+ if(i<4&&!isReject)buffers[i].push({item,progress:0});
+ jobs[i]=null;
+ return true;
 }
-function capHold(j){return j&&j.t<.60&&$('noCap').checked;}
-function unavailable(){return $('noStock').checked||slots.every(Boolean);}
-function gate(){
- return jobs[1]&&capHold(jobs[1])||buffers[3].length&&!jobs[4]&&unavailable();
+function missing(j,step){
+ if(step.guard==='slot')return isOccupied(j.slot);
+ const id=guards[step.guard];
+ return id?checked(id):false;
+}
+function startAction(i,j){
+ let step=j.plan[j.k];
+ while(step&&((step.retryOnly&&!j.retrying)||step.onlyFault)){j.k++;step=j.plan[j.k];}
+ if(!step){j.state='complete';return false;}
+ if(step.checkpoint&&checked('robotManual')&&!j.permit){
+  if(j.state!=='checkpoint')log(j.item.id+' 机器人回 pHome，等待下一段启动');
+  j.state='checkpoint';return false;
+ }
+ if(missing(j,step)){
+  if(j.state!=='gate')log(j.item.id+' 等待 '+step.sensor);
+  j.state='gate';return false;
+ }
+ if(j.state==='gate')log(j.item.id+' '+step.sensor+' 恢复');
+ j.retrying=false;j.permit=false;
+ Object.assign(j.pose,step.begin);
+ j.base={...j.pose};j.t=0;j.delay=0;j.state='running';
+ log(j.item.id+' · '+step.name);
+ return true;
+}
+function finishAction(i,j,step){
+ Object.assign(j.pose,step.to,step.end);
+ if(i===0){
+  j.item.grains=j.pose.total+(j.item.sample===2&&j.pose.total===3?1:0);
+ }
+ if(i===1){
+  j.item.cap=j.pose.cap&&j.item.sample!==4;
+  j.item.tight=j.pose.coverLocked&&j.item.sample<3;
+ }
+ if(i===4&&step.store){
+  slots[j.slot]=j.item;counters.stored++;
+  for(const p of j.item.bottles)tagItem(p,j.item.id+' · 已入 '+(j.slot+1)+' 号仓');
+  log(j.item.id+' 已入 '+(j.slot+1)+' 号仓');
+ }
+ j.k++;j.base=null;j.state=j.k===j.plan.length?'complete':'ready';
+}
+const smoothLine=t=>t*t*(3-2*t);
+function tickStation(i,j,dt){
+ if(j.state==='complete')return release(i,j);
+ const step=j.plan[j.k];
+ if(j.state==='gate'&&missing(j,step)){
+  if(step.wait){
+   j.delay+=dt;
+   if(j.delay>=step.wait){
+    log(j.item.id+' 白料确认满 10 s · 返回 A/B 推料');
+    Object.assign(j.pose,{detect:false,grain:false,freq:0,dir:0,pushers:0,breed:0});
+    j.k=step.retry;j.retrying=true;j.delay=0;j.state='ready';
+    return true;
+   }
+  }
+  return false;
+ }
+ if(j.state!=='running')return startAction(i,j);
+ j.t=Math.min(j.t+dt,step.time);
+ const f=smoothLine(j.t/step.time);
+ for(const [key,target] of Object.entries(step.to)){
+  const previous=j.base[key];
+  if(typeof target==='number'&&key!=='tagTravel')j.pose[key]=lerp(previous,target,f);
+  if(Array.isArray(target))j.pose[key]=target.map((n,k)=>lerp(previous[k],n,f));
+ }
+ if(step.profile==='push')j.pose.pushers=1-Math.abs(2*f-1);
+ if(j.t>=step.time){finishAction(i,j,step);return true;}
+ return false;
+}
+function drained(){
+ return !jobs.some(Boolean)&&!pending.length&&buffers.every((q,i)=>i===2?q.length<4:!q.length);
 }
 function advance(dt){
  if(!operational())return;
- for(let i=0;i<5;i++){
-  const j=jobs[i];
-  if(j&&!(i===1&&capHold(j)))j.t=Math.min(1,j.t+dt/durations[i]);
- }
  simTime+=dt;
- let triggered=false;
+ let activity=false;
+ for(const q of buffers)for(const entry of q)entry.progress=Math.min(1,entry.progress+dt/.62);
  for(let i=4;i>=0;i--){
-  if(completeJob(i)||addJob(i)){
-   triggered=true;
+  const j=jobs[i],n=events.length, old=version;
+  const updated=j?tickStation(i,j,dt):addJob(i);
+  if(updated||n!==events.length||old!==version){
+   activity=true;
    if(mode==='step')break;
   }
  }
- if(mode==='step'&&triggered){mode='pause';hint='已推进一条事件。可查看工位与缓存变化，再单步或自动继续。';return;}
- if(!triggered&&!jobs.some((j,i)=>j&&j.t<1&&!(i===1&&capHold(j)))){
-  const blocked=Boolean(gate())||jobs.some(Boolean);
-  if(blocked){
-   if(mode==='step'){mode='pause';hint='当前联锁条件未满足，排故后可继续单步。';}
-  }else if(!pending.length&&buffers.every((q,i)=>i===2?q.length<4:!q.length)){
-   mode='idle';hint=buffers[2].length?'本批结束。剩余 '+buffers[2].length+' 只合格瓶保留等待组箱，可继续投料。':'本批结束。可继续投料或复位清线。';
-  }
+ if(drained()){mode='idle';hint=buffers[2].length?'保留 '+buffers[2].length+' 只合格瓶等待组箱，可继续投料。':'本批已完成。可取出包装盒或再投一批。';}
+ else if(mode==='step'&&(activity||!jobs.some(j=>j?.state==='running')&&!buffers.some(q=>q.some(e=>e.progress<1))&&!jobs.some(j=>j?.state==='gate'&&j.plan[j.k].wait))){
+  mode='pause';hint=activity?'已推进一个动作或交接事件。':'各工位等待许可，查看橙色工位卡片。';
  }
 }
 function stationStatus(i){
  const j=jobs[i];
- if(i===1&&capHold(j))return ['缺盖 · 等补料','block'];
- if(i===4&&!j&&buffers[3].length&&unavailable())return [$('noStock').checked?'接收未许可':'仓位已满','block'];
  if(!j){
-  if(i===3&&buffers[2].length)return ['等齐 4 瓶 · '+buffers[2].length+'/4',''];
-  return ['待料',''];
+  if(i===4&&buffers[3].length&&(checked('noStock')||slots.every(Boolean)))return [checked('noStock')?'仓储接收未许可':'六仓已满，待取箱','block'];
+  if(i===3&&buffers[2].length)return ['等待合格瓶 '+buffers[2].filter(e=>e.progress===1).length+'/4',''];
+  return ['等待来料',''];
  }
- if(j.t===1&&i<4)return ['完成 · 等下游','block'];
- const t=j.t;
- const status=[
-  t<.27?'定位空瓶':t<.65?'循环选料':'真空填装',
-  t<.50?'落盖定位':'旋紧瓶盖',
-  t<.55?'检测颗粒与瓶盖':rejectBottle(j.item)?'送废品支路':'合格品放行',
-  t<.63?'夹取装四瓶':t<.78?'吸取盒盖':'按瓶色贴标',
-  t<.43?'吸取包装盒':'升降转位入库'
- ][i];
- return [status,mode==='pause'?'':'run'];
+ const step=j.plan[j.k];
+ if(j.state==='gate')return ['等待 '+step.sensor+(step.wait?' · '+j.delay.toFixed(1)+' / 10 s':''),'block'];
+ if(j.state==='checkpoint')return ['已到 pHome · 等待分段启动','block'];
+ if(j.state==='complete')return ['工序完成 · 等待下游交接','block'];
+ return [step?.name||'就绪','run'];
+}
+function showFocus(){
+ const i=Number($('focus').value);
+ $('ioPanel').hidden=i<0;
+ if(i<0)return;
+ const j=jobs[i],step=j?.plan[j.k];
+ text('ioTitle',names[i]+' · '+(j?.item.id||'待料'));
+ text('ioCondition',step?(j.state==='gate'?step.sensor+' · 未满足':step.signal):'等待前站送达');
+ text('ioOutput',j?.state==='gate'?(step.wait?'维持 50 Hz 正转':'联锁保持'):j?.state==='running'?step.output:'等待下一动作');
+ $('unitLink').href=units[i]+'.html';
 }
 function refresh(){
- const waiting=Boolean(gate());
- text('phase',mode==='pause'?'已暂停':operational()?(waiting?'运行中 · 有工位等待':'整线联动中'):hadInput?'等待投料 / 组箱':'待投料');
+ const waiting=jobs.some((_,i)=>stationStatus(i)[1]==='block');
+ text('phase',mode==='pause'?'已暂停':operational()?(waiting?'联动运行 · 有工位等待':'整线联动中'):counters.id?'等待投料 / 组箱':'待投料');
  $('phase').classList.toggle('bad',waiting);
  text('clock',simTime.toFixed(1)+' 仿真秒');
- text('pass',String(counters.pass));text('reject',String(counters.reject));text('stored',counters.stored+' 箱');
+ text('pass',counters.pass);text('reject',counters.reject);text('stored',counters.stored+' 箱');
  text('waiting',buffers[2].length+' / 4 瓶');text('hint',hint);
- text('signals','待投 '+pending.length+' 瓶 · 缓存 1→2 '+buffers[0].length+'/2，2→3 '+buffers[1].length+'/2，4→5 '+buffers[3].length+'/1');
- $('start').textContent=mode==='pause'?'继续自动运行':'投料并自动运行';
- $('start').disabled=mode==='auto';$('pause').disabled=!operational();$('step').disabled=operational();
- stationElements.forEach(({node,status},i)=>{
-  const [value,style]=stationStatus(i);node.className='station'+(style?' '+style:'');status.textContent=value;
+ text('signals','待投 '+pending.length+' 瓶 · 1→2 '+buffers[0].length+'/2 · 2→3 '+buffers[1].length+'/2 · 3→4 '+buffers[2].length+'/4 · 4→5 '+buffers[3].length+'/1');
+ text('tracking',bottles[$('track').selectedIndex-1]?.location||'选择瓶号查看当前工位和去向。');
+ text('start',mode==='pause'?'继续自动运行':'启动整线');
+ $('start').disabled=operational();$('pause').disabled=!operational();$('step').disabled=operational();
+ $('robotNext').disabled=jobs[3]?.state!=='checkpoint';
+ cards.forEach(({node,status,identity},i)=>{
+  const [value,style]=stationStatus(i),j=jobs[i];
+  node.className='station'+(style?' '+style:'');
+  if(node.getAttribute('aria-pressed')!==String(Number($('focus').value)===i))node.setAttribute('aria-pressed',String(Number($('focus').value)===i));
+  update(status,value);update(identity,j?.item.id||'');
  });
  slotElements.forEach((btn,i)=>{
-  const item=slots[i];btn.className=(item?'full':'')+(jobs[4]?.slot===i?' target':'');
-  btn.textContent=(i+1)+' 号 · '+(item?'取出 '+item.id:'空');btn.disabled=!item;
+  const item=slots[i],occupied=isOccupied(i);
+  btn.className=(occupied?'full':'')+(jobs[4]?.slot===i?' target':'');
+  update(btn,(i+1)+' 号 · '+(item?'取出 '+item.id:occupied?'取走占位盒':'空'));
+  btn.disabled=!occupied;
  });
- if(paintedEvents!==version){
-  paintedEvents=version;
+ showFocus();
+ if(renderedEvents!==version){
+  renderedEvents=version;
   $('events').replaceChildren(...events.map(e=>elem('li',e.time.toFixed(1)+' s · '+e.message)));
  }
 }
 function frame(now){
- const d=Math.min(.05,(now-(lastFrame||now))/1000)*Number($('speed').value);
- lastFrame=now;advance(d);
- if(now-painted>=32){painted=now;drawLine();refresh();}
+ const dt=Math.min(.07,(now-(lastFrame||now))/1000)*Number($('speed').value);
+ lastFrame=now;advance(dt);
+ if(now-painted>=40){painted=now;drawLine();refresh();}
  requestAnimationFrame(frame);
 }
 resize();refresh();requestAnimationFrame(frame);
