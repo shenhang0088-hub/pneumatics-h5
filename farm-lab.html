@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>农机智能化技术培训班 · 排肥与电液核验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#19342f;font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}header{background:#103d35;color:white;border-bottom:4px solid #d3ad57}main,.wrap{max-width:1160px;margin:auto;padding:24px 32px}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}h1{margin:4px 0 0;font-size:27px;letter-spacing:.04em}h2{font-size:19px;margin:0 0 14px}p{margin:5px 0 12px}small,.info{font-size:14px;color:#526c63}header small{color:#c6e5d9;letter-spacing:.1em}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid #aabfb5;border-radius:6px;background:white;padding:8px 16px;font-weight:600;color:#14483b}button:hover{background:#e3f4ed}button.primary,.sel{background:#126551;color:white;border-color:#126551}button.primary:hover,.sel:hover{background:#195848}input,textarea,select{border:1px solid #b7c9c0;padding:7px 10px;background:#fbfdfa;border-radius:5px;min-width:0;width:100%;display:block;line-height:1.45;font-variant-numeric:tabular-nums}input:focus,textarea:focus,button:focus-visible,select:focus{outline:3px solid #c38a37;outline-offset:1px}input[type=number]{font-weight:600;font-size:18px}label{display:block;font-size:14px;line-height:2}button+button{margin-left:7px}.tag{font-size:13px;font-weight:600;color:#986123;letter-spacing:.06em}article,.idbox{background:white;border:1px solid #d7e0d9;border-radius:10px;padding:22px}.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}.pair,.ids{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px}.ids{grid-template-columns:repeat(4,1fr);margin-bottom:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}.actions button{margin:0}.actions span{margin-left:auto}.part{border-top:1px solid #e3ebe5;margin-top:17px;padding-top:15px}strong{color:#13634d}b{font-variant-numeric:tabular-nums}.metric{font-size:28px;color:#135440;font-weight:700;line-height:1.3}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats>div{background:#edf5f0;border-radius:6px;padding:12px}.tip{background:#fcf5e6;border-left:4px solid #be8b37;padding:10px 14px;font-size:15px;margin:15px 0}.rail{height:10px;border-radius:3px;background:#edf2f0;margin:5px 0 9px}.bar{height:100%;background:#16755f;border-radius:3px}.row{display:flex;justify-content:space-between;gap:4px}.row b{white-space:nowrap}.panel{margin-top:18px}summary{cursor:pointer;color:#126551;font-weight:bold}textarea{resize:vertical;min-height:76px}footer{margin-top:18px;color:#526c63;font-size:14px}.status{font-size:13px;border:1px solid #b6c8bd;background:#eaf2ea;border-radius:20px;padding:2px 11px}.flag{color:#8c4c12;background:#fff1d3;border-color:#e2be7a}.right p{font-size:15px}#ex{margin-top:10px}.choices{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.choices button{margin:0}input:invalid{border-color:#c46636}#tip:empty{display:none}
+@media(max-width:820px){main,.wrap{padding:16px}.grid{grid-template-columns:1fr}.ids{grid-template-columns:1fr 1fr}article{padding:17px}.actions span{margin:0}h1{font-size:22px}.metric{font-size:24px}}
+@page{size:A4;margin:13mm} @media print{body{background:white;color:#000;font-size:11pt}main,header .wrap{padding:0}header,header small{color:#000;background:white}button,.actions .info,.hideprint{display:none!important}.grid{grid-template-columns:1fr 1fr;gap:8px}.ids{grid-template-columns:repeat(4,1fr);gap:5px}.actions{margin:8px 0}.actions span{margin:0}article{padding:10px}.idbox{padding:4px 10px}.pair{gap:4px}label,input[type=number],small,.info,.right p,.tip{font-size:10pt}input,textarea,select{padding:2px}.part{margin-top:6px;padding-top:7px}.metric{font-size:16pt}h1{font-size:18pt}h2{font-size:13pt;margin-bottom:5px}.panel{break-before:page}.stats>div{padding:4px}.tip{margin:8px 0;padding:6px}.rail{height:4px}textarea{min-height:115px}*{print-color-adjust:exact}}
+#twin,#lift{scroll-margin-top:12px}.trial{background:#e7f2ed;padding:16px 20px;border-radius:10px;margin:0 0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.trial p{margin:0}.trial a{font-weight:bold;color:#145d4e;text-underline-offset:4px}.trial button{font-size:15px}.preview{margin:10px 0;background:#f2f7f5;border:1px solid #caddd4;border-radius:8px;display:grid;grid-template-columns:1fr 1.55fr 1fr;align-items:center;gap:14px;padding:15px}.preview>div{text-align:center}.preview b{display:block;color:#115b49;font-size:25px}.preview svg{display:block;margin:auto;max-width:100%;width:350px}.preview small{display:block;font-size:15px}#rod{transition:transform .55s ease}.preview.unknown #rod{opacity:0}.preview #qm{display:none}.preview.unknown #qm{display:block}#result{display:none}.panel .choices button{flex:1;min-width:65px;font-size:16px;padding:9px 6px}.panel .choices{max-width:570px}.quick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.quick button{font-size:15px;margin:0}.quick b{color:#126551}.panel .tag,article .tag,.status{font-size:14px} #facts{margin-bottom:10px}.panel p{max-width:56em}.lab-jump{color:#125e50;font-weight:bold;display:block;margin-top:12px;text-underline-offset:4px}
+@media screen and (max-width:820px){.preview{grid-template-columns:1fr 1fr;padding:12px 6px;gap:9px}.preview>div:nth-child(2){grid-column:1/3;grid-row:2}.preview svg{width:260px}.preview b{font-size:21px}.preview small{font-size:14px}.trial{padding:12px}.trial a,.trial button{font-size:15px}.trial div{width:100%}.trial button{padding:7px 12px}.pair,.ids,.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}.choices{gap:5px}.panel .choices button{min-width:55px;padding:8px 3px}.preview small, .preview b{white-space:nowrap}.metric{font-size:22px}.stats>div{padding:9px}.quick{gap:6px}.quick button{padding:6px 9px}.actions button{font-size:15px;padding:7px 10px}input,select,textarea{font-size:16px}article{padding:14px}main,.wrap{padding:12px}.quick b{font-size:15px}h1{font-size:21px}#result{display:block;background:#edf5f0;color:#134e43;margin-top:10px;padding:9px 10px;border-radius:6px;font-weight:bold}header button{display:none}.panel{margin-top:12px}.actions{margin-bottom:10px}.trial,.actions{gap:8px}.idbox{padding:10px}.tag{letter-spacing:0}.panel h2{font-size:18px}.pair label{font-size:14px;line-height:1.8}.panel .pair{grid-template-columns:1fr}.trial p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#rod{transition:none}}@media print{.trial,.lab-jump,.quick,#result{display:none!important}.preview svg{width:200px}.preview b{font-size:16px}.preview{padding:6px}.preview small{font-size:11pt}.panel .choices{display:none}}
+</style></head><body>
+<header><div class="wrap"><div><small>浙江同济科技职业学院　 /　 农机智能化技术培训班</small><h1>排肥量与电液悬挂核验实训</h1></div><button onclick="window.print()">打印记录 / 另存 PDF</button></div></header>
+<main>
+<nav class="trial"><div><strong>数字孪生教学体验</strong><p>把验证转数从 40 转改为 45 转，观察新样预测值。再切换电液题卡，比较指令和动作。</p></div><a href="#twin">排肥量校准</a><a href="#lift">电液悬挂仿真</a></nav><div class="actions"><button id="demo" class="primary">载入教学算例</button><button id="clear">新建空白工单</button><span class="info">本机计算 · 不上传填写内容 · 关闭前请打印留存</span></div>
+<div class="ids idbox"><label>学员或组别<input id="who" placeholder="填写编号"></label><label>台架编号<input id="bench" placeholder="填写台架号"></label><label>物料批次<input id="batch" placeholder="填写批次"></label><label>记录来源<select id="source"><option>教学模拟</option><option>台架实测</option></select></label></div>
+<div class="grid" id="twin">
+<article><span class="tag">01　数字孪生教学实验</span><h2>先校准，再换样验证</h2>
+<div class="pair" id="inputs"></div>
+<div class="part"><strong>独立验证</strong><p class="info">保持同一台架、物料和供料条件，先记下预测值，再称量另一份样本。验证样本不参与校准。</p>
+<div class="quick"><button type="button" id="switchTest">试算 45 转</button><button type="button" id="normal">恢复 40 转样本</button></div><div id="check" class="pair"></div><div id="result" aria-live="polite"></div></div>
+<div class="part"><strong>恢复复测</strong><p class="info">恢复原供料条件，以原模拟面积和转数复测，另查各行净重。</p><div class="pair" id="again"></div></div>
+</article>
+<article class="right"><div class="row"><span class="tag">02　虚实对照</span><span id="state" class="status">教学模拟</span></div><h2>排量与预测误差</h2>
+<div aria-live="polite" id="report"></div>
+<div class="part"><details open><summary>核算依据</summary><p class="info">目标量（克）＝亩用量 × 面积 × 1000<br>校准系数＝首次净重均值 ÷ 每次转数<br>新样预测＝校准系数 × 验证转数<br>预测差值＝新样实测 − 新样预测<br>目标偏差＝（实测均值 − 目标量）÷ 目标量 × 100%</p></details>
+<label>本轮改变的条件与分行情况<textarea id="note" maxlength="100" placeholder="说明物料、行间差异或其他需复核条件"></textarea></label></div>
+</article></div>
+<article class="panel" id="lift"><span class="tag">03　虚拟仿真 · PLC 控制与液压传动</span><h2>有提升请求，为什么屏幕位置没有变化？</h2>
+<p>四张题卡均为教学模拟。假设已发出提升请求，屏幕反馈变化为 0 毫米。观察同一时段的输出指令和独立位移证据，写下判断后再核对。</p>
+<div class="choices" id="cases"></div>
+<div class="preview" id="diagram" aria-live="polite">
+<div><small>PLC 阀指令</small><b id="command"></b></div>
+<div><small>油缸独立观测值</small>
+<svg viewBox="0 0 350 80" role="img" aria-label="液压缸位移教学示意图，位置不按比例绘制">
+<path d="M39 13H298" fill="none" stroke="#abbeb8" stroke-dasharray="4 4"/>
+<path d="M32 27h182v40H32z" fill="#c3ded5" stroke="#1c594d" stroke-width="3"/>
+<path d="M47 26V15h20v11m108 0V15h20v11" fill="#6f9c90" stroke="#1c594d" stroke-width="2"/>
+<g id="rod"><rect x="65" y="40" width="172" height="14" rx="2" fill="#c5d2d4" stroke="#4b6f6a" stroke-width="2"/><rect x="57" y="29" width="15" height="36" rx="2" fill="#146651"/><circle cx="244" cy="47" r="12" fill="#e7edeb" stroke="#537771" stroke-width="5"/></g>
+<path d="M211 24v15m0 16v15M32 22v49" stroke="#103d35" stroke-width="7"/><text x="125" y="58" id="qm" font-size="30" fill="#125949">?</text>
+</svg><b id="movement"></b></div>
+<div><small>屏幕反馈变化</small><b style="color:#955717">0 毫米</b></div>
+</div><div class="tip" id="facts"></div>
+<div class="pair"><label>能确定的事实与待查证据<textarea maxlength="130" id="judgement" placeholder="说明指令、动作与反馈之间的关系"></textarea></label><label>安全处置和交接内容<textarea maxlength="130" id="service" placeholder="填写机型、时段、现象、待查项目和接收人"></textarea></label></div>
+<div id="ex"><button id="answer">核对判读依据</button><p class="tip" id="tip"></p></div>
+<p class="info">每项 5 分，合计 15 分。分别核对信号与动作、待查证据、安全处置与交接。评分由教师签认。</p>
+<p>教师签字 ______________　　　日期 ______________　　　得分 ______ / 15</p><a class="lab-jump" href="#twin">回到排肥量校准</a></article>
+<footer>仅供教学演示。手工记录驱动简化模型，数据不自动保存。不同台架、物料或转速工况须重新校准。计算结果不作农机参数、施肥处方或合格限值。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=[['rate','目标用量（千克/亩）',20],['area','模拟面积（亩）',0.05],['turn','每次转数（转）',50],['base','基准系数（克/转）',20],['first','首次净重一（克）',880],['second','首次净重二（克）',900],['turn2','验证转数（转）',40],['measure','新样实测（克）',720],['a','复测净重一（克）',990],['b','复测净重二（克）',1010]];
+fields.forEach(([id,name],i)=>{const l=document.createElement('label'),el=document.createElement('input');el.id=id;el.type='number';el.min=i<4||i===6?'0.000001':'0';el.step='any';el.placeholder='待填';el.addEventListener('input',draw);l.append(name,el);$(i<6?'inputs':i<8?'check':'again').appendChild(l)});
+function calc(v){
+const [r,s,n,k,x,y,m,z,a,b]=v;const op=(args,f)=>args.every(Number.isFinite)&&Number.isFinite(f())?f():null;
+const goal=op([r,s],()=>r*s*1000),start=op([n,k],()=>n*k),avg=op([x,y],()=>(x+y)/2),coef=op([avg,n],()=>avg/n),pred=op([coef,m],()=>coef*m),diff=op([z,pred],()=>z-pred),after=op([a,b],()=>(a+b)/2);
+const pct=q=>op([q,goal],()=>(q-goal)*100/goal);
+return {goal,start,avg,coef,pred,diff,after,firstDev:pct(avg),lastDev:pct(after)}
+}
+const fmt=(x,u='',sign=false)=>!Number.isFinite(x)?'待填':(sign&&x>0?'+':'')+Number(x.toFixed(3))+u;
+function draw(){
+const v=fields.map(([id])=>{let e=$(id);return e.value!==''&&e.validity.valid?e.valueAsNumber:null});
+const o=calc(v);$('result').textContent='新样预测　'+fmt(o.pred,' 克')+'　差值　'+fmt(o.diff,' 克',true);document.querySelector('.quick').hidden=$('source').selectedIndex!==0;document.querySelector('.quick').style.display=$('source').selectedIndex?'none':'';const top=Math.max(o.goal||0,o.avg||0,o.after||0,1);
+const m=(name,x,u,sg=false)=>'<div><small>'+name+'</small><div class="metric">'+fmt(x,u,sg)+'</div></div>';
+const bar=(name,x,color)=>'<div class="row"><span>'+name+'</span><b>'+fmt(x,' 克')+'</b></div><div class="rail"><div class="bar" style="background:'+color+';width:'+((x||0)/top*100)+'%"></div></div>';
+$('report').innerHTML='<div class="stats">'+m('校准系数 · 克/转',o.coef,'')+m('首次目标偏差',o.firstDev,'%',true)+m('新样预测',o.pred,' 克')+m('实测减预测',o.diff,' 克',true)+'</div><div class="part">'+bar('作业目标',o.goal,'#779083')+bar('首次均值',o.avg,'#bb812b')+bar('复测均值',o.after,'#16755f')+'</div><div class="row"><span>基准模型预测</span><b>'+fmt(o.start,' 克')+'</b></div><div class="row"><span>复测目标偏差</span><b>'+fmt(o.lastDev,'%',true)+'</b></div><div class="tip">'+(fields.some(([id])=>!$(id).validity.valid)?'目标、面积、转数和基准系数应大于零，净重不能为负。':o.pred===null?'填好校准、验证数据后再判断。空值不会按零计算。':o.diff===null?'请先记下预测值，再填新样实测净重。':'预测差值描述模型与新样的差距，目标偏差描述是否达到作业目标。总量接近目标时仍须分行核验。')+'</div>';
+$('state').textContent=$('source').value;$('state').className='status'+($('source').selectedIndex?' flag':'')
+}
+const cards=[['甲','允许条件未满足，未发出阀指令，油缸未动。','先核对允许条件。暂无证据表明液压泵损坏。'],['乙','已有阀指令，独立测得缸位移 0 毫米。','输出指令不能证明阀已动作。记录负载、报警及实际位移，交专业人员核查。'],['丙','已有阀指令，独立测得缸位移 80 毫米。','动作与反馈不一致。核对时间、测点和反馈记录，不凭单一信号更换元件。'],['丁','已有阀指令，缺少独立的缸位移记录。','缺少同一时段的位移证据，暂时无法判定油缸是否动作。']];
+let current=0;
+const answers=cards.map(()=>['','']);
+function choose(i){answers[current]=[$('judgement').value,$('service').value];current=i;
+$('command').textContent=i?'已发出':'未发出';$('movement').textContent=['0 毫米','0 毫米','80 毫米','缺少记录'][i];$('diagram').classList.toggle('unknown',i===3);$('rod').style.transform='translateX('+(i===2?80:0)+'px)';Array.from($('cases').children).forEach((b,j)=>{b.className=i===j?'sel':'';b.setAttribute('aria-pressed',i===j)});$('facts').textContent='题卡'+cards[i][0]+'　'+cards[i][1];$('tip').textContent='';$('judgement').value=answers[i][0];$('service').value=answers[i][1];$('answer').textContent='核对判读依据'}
+cards.forEach((a,i)=>{const b=document.createElement('button');b.textContent='题卡 '+a[0];b.onclick=()=>choose(i);$('cases').appendChild(b)});
+$('answer').onclick=()=>{const show=!$('tip').textContent;$('tip').textContent=show?cards[current][2]+' 发现异常先中止并报告，禁止带压拆接、强制输出或绕过联锁。':'';$('answer').textContent=show?'收起依据':'核对判读依据'};
+function fill(demo){fields.forEach(([id,label,x])=>$(id).value=demo?x:'');$('source').selectedIndex=demo?0:1;$('bench').value=demo?'教学台 A':'';$('batch').value=demo?'模拟批次 01':'';$('who').value='';$('note').value='';$('judgement').value='';$('service').value='';answers.forEach(a=>{a[0]='';a[1]=''});choose(0);draw()}
+$('demo').onclick=()=>fill(true);$('clear').onclick=()=>fill(false);$('source').onchange=()=>{if($('source').selectedIndex===1){fields.forEach(([id])=>$(id).value='');$('bench').value='';$('batch').value='';$('note').value=''}else{fill(true)}draw()};fill(true)
+$('switchTest').onclick=()=>{$('turn2').value=45;$('measure').value='';draw()};
+$('normal').onclick=()=>{$('turn2').value=40;$('measure').value=720;draw()};
+$('turn2').addEventListener('input',()=>{$('measure').value='';draw()});
+function jump(){if(location.hash==='#lift'){choose(2);$('lift').scrollIntoView()}else if(location.hash==='#twin'){$('twin').scrollIntoView()}}
+window.addEventListener('hashchange',jump);window.addEventListener('load',jump);
+</script></body></html>
